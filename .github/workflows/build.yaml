@@ -9,18 +9,17 @@ permissions:
 
 jobs:
   ros_ci:
-    name: ROS 2 CI (Humble)
-    runs-on: ${{ matrix.os }}
+    name: ROS 2 CI (Jazzy)
     strategy:
       fail-fast: false
       matrix:
         os:
-          - ubuntu-22.04
+          - ubuntu-24.04
         ros_distribution:
-          - humble
+          - jazzy
         include:
-          - docker_image: ubuntu:jammy
-            ros_distribution: humble
+          - docker_image: ubuntu:noble
+            ros_distribution: jazzy
             ros_version: 2
     container:
       image: ${{ matrix.docker_image }}
